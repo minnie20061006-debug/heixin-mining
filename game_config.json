@@ -1,0 +1,1587 @@
+{
+  "schema_version": 1,
+  "design_version": "V1.9+",
+  "release": "V0.7.3 Beta",
+  "title": "哪有賭徒天天輸",
+  "bot_name": "黑心礦坑",
+  "currency": "coin",
+  "timezone": "Asia/Taipei",
+  "channels": {
+    "mining": "賺錢勿擾",
+    "rescue": "誰來救一下",
+    "announcement": "賺錢勿擾",
+    "market_reserved": "黑市"
+  },
+  "initial": {
+    "coin": 10000,
+    "soil_pick": 3,
+    "unlocked_mine": 1
+  },
+  "daily_reward": 2500,
+  "bankruptcy": {
+    "net_asset_lt": 100,
+    "free_soil_pick": 1,
+    "free_pick_sellable": false,
+    "free_pick_tradeable": false
+  },
+  "durability_max_minutes": 720,
+  "items": [
+    {
+      "id": "soil",
+      "name": "土",
+      "rarity": "普通",
+      "type": "原料",
+      "npc_sell_value": 50,
+      "npc_buy_price": 100,
+      "description": "不就是什麼都沒挖到嗎？",
+      "source": "",
+      "effect": "製作工具",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "iron",
+      "name": "鐵",
+      "rarity": "普通",
+      "type": "原料",
+      "npc_sell_value": 250,
+      "npc_buy_price": 500,
+      "description": "好重。。。",
+      "source": "",
+      "effect": "製作工具",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "silver",
+      "name": "銀",
+      "rarity": "優良",
+      "type": "原料",
+      "npc_sell_value": 750,
+      "npc_buy_price": 1500,
+      "description": "看起來高級多了",
+      "source": "",
+      "effect": "製作工具及提燈",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "gold",
+      "name": "金",
+      "rarity": "稀有",
+      "type": "原料",
+      "npc_sell_value": 2000,
+      "npc_buy_price": 4000,
+      "description": "金色傳說",
+      "source": "",
+      "effect": "製作金製礦鎬",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "gem_common",
+      "name": "普通寶石",
+      "rarity": "普通",
+      "type": "原料",
+      "npc_sell_value": 5000,
+      "npc_buy_price": 10000,
+      "description": "隨然是寶石，但為什麼功能是鍍金？",
+      "source": "",
+      "effect": "消耗1顆及300 coin，為礦鎬抽取鍍金詞條；品質影響詞條稀有度。",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "fire_seed",
+      "name": "火種",
+      "rarity": "優良",
+      "type": "原料",
+      "npc_sell_value": 500,
+      "npc_buy_price": 1000,
+      "description": "再度踏上輪迴",
+      "source": "",
+      "effect": "製作提燈及蹦蹦炸彈",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "powder",
+      "name": "火藥",
+      "rarity": "優良",
+      "type": "原料",
+      "npc_sell_value": 150,
+      "npc_buy_price": 300,
+      "description": "要不要跟我一起去炸魚？",
+      "source": "",
+      "effect": "製作蹦蹦炸彈",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "candlestick",
+      "name": "燭台",
+      "rarity": "傳說",
+      "type": "寶物",
+      "npc_sell_value": 20000,
+      "npc_buy_price": null,
+      "description": "666這莊園裡沒有別的了嗎？",
+      "source": "加頁手記",
+      "effect": "",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "statue",
+      "name": "雕像",
+      "rarity": "傳說",
+      "type": "寶物",
+      "npc_sell_value": 40000,
+      "npc_buy_price": null,
+      "description": "比上面那個20000塊更權威的東西出現了",
+      "source": "加頁手記",
+      "effect": "",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "ababa",
+      "name": "啊吧啊吧",
+      "rarity": "傳說",
+      "type": "寶物",
+      "npc_sell_value": 30000,
+      "npc_buy_price": null,
+      "description": "兩眼一黑",
+      "source": "加頁手記",
+      "effect": "",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "pendant",
+      "name": "吊墜",
+      "rarity": "傳說",
+      "type": "寶物",
+      "npc_sell_value": 50000,
+      "npc_buy_price": null,
+      "description": "根本沒好到哪裡去",
+      "source": "加頁手記",
+      "effect": "",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "necklace",
+      "name": "300萬藍寶石項鍊",
+      "rarity": "神話",
+      "type": "寶物",
+      "npc_sell_value": 300000,
+      "npc_buy_price": null,
+      "description": "？我的項鍊怎麼少一個0",
+      "source": "加頁手記",
+      "effect": "",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "core",
+      "name": "核",
+      "rarity": "神話",
+      "type": "寶物",
+      "npc_sell_value": 1000000,
+      "npc_buy_price": null,
+      "description": "為什麼100個核連一個600萬的都開不出來啊啊啊啊",
+      "source": "可憐的主播涼哈皮",
+      "effect": "",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "gold_cup",
+      "name": "金勾杯",
+      "rarity": "神話",
+      "type": "寶物",
+      "npc_sell_value": 200000,
+      "npc_buy_price": null,
+      "description": "聖誕節還沒到吧",
+      "source": "加頁手記",
+      "effect": "",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "secret_book",
+      "name": "來自地下古國的神秘禁書",
+      "rarity": "隱藏",
+      "type": "寶物",
+      "npc_sell_value": 1,
+      "npc_buy_price": null,
+      "description": "鴿子銜枝之年",
+      "source": "日月前事",
+      "effect": "",
+      "enabled": true,
+      "hidden": true,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "ancient_coin",
+      "name": "神秘古代錢幣",
+      "rarity": "稀有",
+      "type": "消耗品",
+      "npc_sell_value": 150,
+      "npc_buy_price": 300,
+      "description": "我讓你假死你怎麼真的死了",
+      "source": "加頁手記",
+      "effect": "受困率隨機±5百分點",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "champagne",
+      "name": "香檳",
+      "rarity": "稀有",
+      "type": "消耗品",
+      "npc_sell_value": 500,
+      "npc_buy_price": null,
+      "description": "人生最痛苦不過是半場的香檳",
+      "source": "灰安50球聯賽紫隊",
+      "effect": "探索時間縮短5%",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "card",
+      "name": "神秘卡牌",
+      "rarity": "稀有",
+      "type": "消耗品",
+      "npc_sell_value": 1000,
+      "npc_buy_price": 2000,
+      "description": "奪少？！",
+      "source": "七聖召喚",
+      "effect": "25%額外寶物、25%材料三倍、50%無效果，互斥",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "greens",
+      "name": "青菜",
+      "rarity": "普通",
+      "type": "消耗品",
+      "npc_sell_value": 10,
+      "npc_buy_price": null,
+      "description": "眾所周知，青菜不一定是青色的對吧？究竟會寄還是會成為傳說呢？",
+      "source": "灰安50球聯賽青隊",
+      "effect": "無實際效果",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "coffee",
+      "name": "咖啡",
+      "rarity": "稀有",
+      "type": "消耗品",
+      "npc_sell_value": 400,
+      "npc_buy_price": null,
+      "description": "買咖啡也不用兩個人一起買吧",
+      "source": "知妙",
+      "effect": "受困率減5百分點",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "orange",
+      "name": "橘子",
+      "rarity": "稀有",
+      "type": "消耗品",
+      "npc_sell_value": 100,
+      "npc_buy_price": null,
+      "description": "來自爸爸的愛 你在此地不要走動 小心被火車撞",
+      "source": "朱自清的爸爸",
+      "effect": "眼淚模糊了眼匡，全部收穫等量變成土",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "pigeon",
+      "name": "鴿子",
+      "rarity": "史詩",
+      "type": "消耗品",
+      "npc_sell_value": 50000,
+      "npc_buy_price": 100000,
+      "description": "為什麼是鴿子塑？因為主播都不直播",
+      "source": "白露",
+      "effect": "168小時自動探索服務",
+      "enabled": false,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "soil_pick",
+      "name": "土製礦鎬",
+      "rarity": "普通",
+      "type": "工具",
+      "npc_sell_value": 300,
+      "npc_buy_price": null,
+      "description": "這真的能用嗎？",
+      "source": "",
+      "effect": "1種材料、無一般寶物",
+      "enabled": true,
+      "hidden": false,
+      "stackable": false,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "iron_pick",
+      "name": "鐵製礦鎬",
+      "rarity": "優良",
+      "type": "工具",
+      "npc_sell_value": 1450,
+      "npc_buy_price": null,
+      "description": "勉強能用",
+      "source": "",
+      "effect": "2種材料、30%一般寶物",
+      "enabled": true,
+      "hidden": false,
+      "stackable": false,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "silver_pick",
+      "name": "銀製礦鎬",
+      "rarity": "稀有",
+      "type": "工具",
+      "npc_sell_value": 4700,
+      "npc_buy_price": null,
+      "description": "滿好用的",
+      "source": "",
+      "effect": "2種材料、必得1次一般寶物抽取（乘礦區倍率）",
+      "enabled": true,
+      "hidden": false,
+      "stackable": false,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "gold_pick",
+      "name": "金製礦鎬",
+      "rarity": "史詩",
+      "type": "工具",
+      "npc_sell_value": 13200,
+      "npc_buy_price": null,
+      "description": "高級貨",
+      "source": "",
+      "effect": "3種材料、1～2次一般寶物抽取（乘礦區倍率）",
+      "enabled": true,
+      "hidden": false,
+      "stackable": false,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "lantern",
+      "name": "提燈",
+      "rarity": "史詩",
+      "type": "飾品",
+      "npc_sell_value": 8050,
+      "npc_buy_price": 20000,
+      "description": "怕黑嗎",
+      "source": "挪得卡萊喝湯王",
+      "effect": "受困率×0.3",
+      "enabled": true,
+      "hidden": false,
+      "stackable": false,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "bomb",
+      "name": "蹦蹦炸彈",
+      "rarity": "史詩",
+      "type": "飾品",
+      "npc_sell_value": 3050,
+      "npc_buy_price": null,
+      "description": "繃不住的話 全都可以炸完",
+      "source": "魔女A",
+      "effect": "增加1種材料、30%額外寶物",
+      "enabled": true,
+      "hidden": false,
+      "stackable": false,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "phone",
+      "name": "手機",
+      "rarity": "史詩",
+      "type": "飾品",
+      "npc_sell_value": 15000,
+      "npc_buy_price": 30000,
+      "description": "你剛剛提到了手機對吧？",
+      "source": "IVL",
+      "effect": "受困時可交易及領取黑市所得",
+      "enabled": true,
+      "hidden": false,
+      "stackable": false,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "lantern_blueprint",
+      "name": "提燈圖紙",
+      "rarity": "史詩",
+      "type": "圖紙",
+      "npc_sell_value": 5000,
+      "npc_buy_price": 10000,
+      "description": "需要我為您引路嗎？",
+      "source": "",
+      "effect": "永久解鎖提燈配方",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "bomb_blueprint",
+      "name": "蹦蹦炸彈圖紙",
+      "rarity": "史詩",
+      "type": "圖紙",
+      "npc_sell_value": 5000,
+      "npc_buy_price": 10000,
+      "description": "逃跑的太陽",
+      "source": "",
+      "effect": "永久解鎖蹦蹦炸彈配方",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "mistletoe",
+      "name": "槲寄生",
+      "rarity": "？？？",
+      "type": "飾品",
+      "npc_sell_value": null,
+      "npc_buy_price": null,
+      "description": "未知",
+      "source": "",
+      "effect": "",
+      "enabled": true,
+      "hidden": true,
+      "stackable": false,
+      "player_trade_allowed": false
+    },
+    {
+      "id": "rescue_candle",
+      "name": "許願蠟燭",
+      "rarity": "稀有",
+      "type": "救援寶物",
+      "npc_sell_value": 5000,
+      "npc_buy_price": null,
+      "description": "玩辣！",
+      "source": "白枝不可棲-小穗玉",
+      "effect": "純收藏與交易",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "rescue_rabbit",
+      "name": "奇怪的兔子",
+      "rarity": "稀有",
+      "type": "救援寶物",
+      "npc_sell_value": 8000,
+      "npc_buy_price": null,
+      "description": "恩呢～",
+      "source": "邦布",
+      "effect": "純收藏與交易",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "rescue_camera",
+      "name": "相機",
+      "rarity": "稀有",
+      "type": "救援寶物",
+      "npc_sell_value": 12000,
+      "npc_buy_price": null,
+      "description": "300秒不脫線大成功",
+      "source": "松山賞鳥協會會長",
+      "effect": "純收藏與交易",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "gem_good",
+      "name": "優質寶石",
+      "rarity": "優良",
+      "type": "原料",
+      "npc_sell_value": 8000,
+      "npc_buy_price": null,
+      "description": "隨然是寶石，但為什麼功能是鍍金？",
+      "source": "",
+      "effect": "消耗1顆及300 coin，為礦鎬抽取鍍金詞條；品質影響詞條稀有度。",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "gem_rare",
+      "name": "精緻寶石",
+      "rarity": "稀有",
+      "type": "原料",
+      "npc_sell_value": 15000,
+      "npc_buy_price": null,
+      "description": "隨然是寶石，但為什麼功能是鍍金？",
+      "source": "",
+      "effect": "消耗1顆及300 coin，為礦鎬抽取鍍金詞條；品質影響詞條稀有度。",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "gem_epic",
+      "name": "完美寶石",
+      "rarity": "史詩",
+      "type": "原料",
+      "npc_sell_value": 30000,
+      "npc_buy_price": null,
+      "description": "隨然是寶石，但為什麼功能是鍍金？",
+      "source": "",
+      "effect": "消耗1顆及300 coin，為礦鎬抽取鍍金詞條；品質影響詞條稀有度。",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "gem_legend",
+      "name": "無瑕寶石",
+      "rarity": "傳說",
+      "type": "原料",
+      "npc_sell_value": 80000,
+      "npc_buy_price": null,
+      "description": "隨然是寶石，但為什麼功能是鍍金？",
+      "source": "",
+      "effect": "消耗1顆及300 coin，為礦鎬抽取鍍金詞條；品質影響詞條稀有度。",
+      "enabled": true,
+      "hidden": false,
+      "stackable": true,
+      "player_trade_allowed": true
+    },
+    {
+      "id": "chess_anemo",
+      "name": "風之棋子",
+      "rarity": "傳說",
+      "type": "原料",
+      "npc_sell_value": null,
+      "npc_buy_price": null,
+      "description": "收集七顆不一樣的 cos冰之女皇",
+      "source": "安娜絲塔夏",
+      "effect": "不可出售或交易。",
+      "enabled": true,
+      "hidden": true,
+      "stackable": true,
+      "player_trade_allowed": false
+    },
+    {
+      "id": "chess_geo",
+      "name": "岩之棋子",
+      "rarity": "傳說",
+      "type": "原料",
+      "npc_sell_value": null,
+      "npc_buy_price": null,
+      "description": "收集七顆不一樣的 cos冰之女皇",
+      "source": "安娜絲塔夏",
+      "effect": "不可出售或交易。",
+      "enabled": true,
+      "hidden": true,
+      "stackable": true,
+      "player_trade_allowed": false
+    },
+    {
+      "id": "chess_electro",
+      "name": "雷之棋子",
+      "rarity": "傳說",
+      "type": "原料",
+      "npc_sell_value": null,
+      "npc_buy_price": null,
+      "description": "收集七顆不一樣的 cos冰之女皇",
+      "source": "安娜絲塔夏",
+      "effect": "不可出售或交易。",
+      "enabled": true,
+      "hidden": true,
+      "stackable": true,
+      "player_trade_allowed": false
+    },
+    {
+      "id": "chess_dendro",
+      "name": "草之棋子",
+      "rarity": "傳說",
+      "type": "原料",
+      "npc_sell_value": null,
+      "npc_buy_price": null,
+      "description": "收集七顆不一樣的 cos冰之女皇",
+      "source": "安娜絲塔夏",
+      "effect": "不可出售或交易。",
+      "enabled": true,
+      "hidden": true,
+      "stackable": true,
+      "player_trade_allowed": false
+    },
+    {
+      "id": "chess_hydro",
+      "name": "水之棋子",
+      "rarity": "傳說",
+      "type": "原料",
+      "npc_sell_value": null,
+      "npc_buy_price": null,
+      "description": "收集七顆不一樣的 cos冰之女皇",
+      "source": "安娜絲塔夏",
+      "effect": "不可出售或交易。",
+      "enabled": true,
+      "hidden": true,
+      "stackable": true,
+      "player_trade_allowed": false
+    },
+    {
+      "id": "chess_pyro",
+      "name": "火之棋子",
+      "rarity": "傳說",
+      "type": "原料",
+      "npc_sell_value": null,
+      "npc_buy_price": null,
+      "description": "收集七顆不一樣的 cos冰之女皇",
+      "source": "安娜絲塔夏",
+      "effect": "不可出售或交易。",
+      "enabled": true,
+      "hidden": true,
+      "stackable": true,
+      "player_trade_allowed": false
+    },
+    {
+      "id": "chess_cryo",
+      "name": "冰之棋子",
+      "rarity": "傳說",
+      "type": "原料",
+      "npc_sell_value": null,
+      "npc_buy_price": null,
+      "description": "收集七顆不一樣的 cos冰之女皇",
+      "source": "安娜絲塔夏",
+      "effect": "不可出售或交易。",
+      "enabled": true,
+      "hidden": true,
+      "stackable": true,
+      "player_trade_allowed": false
+    }
+  ],
+  "mines": [
+    {
+      "id": 1,
+      "name": "新手",
+      "duration_minutes": 10,
+      "entry_fee": 0,
+      "trap_bp": 0,
+      "min_bounty": 0,
+      "official_fee": 0,
+      "rescue_minutes": 0,
+      "auto_escape_minutes": 0,
+      "material_weights": {
+        "soil": 60,
+        "iron": 35,
+        "silver": 5,
+        "gold": 0,
+        "gem_common": 0
+      },
+      "material_quantity": {
+        "soil": [
+          4,
+          8
+        ],
+        "iron": [
+          1,
+          3
+        ],
+        "silver": [
+          1,
+          1
+        ],
+        "gold": [
+          0,
+          0
+        ],
+        "gem_common": [
+          0,
+          0
+        ]
+      },
+      "treasure_weights_bp": {
+        "candlestick": 0,
+        "statue": 0,
+        "ababa": 0,
+        "pendant": 0,
+        "necklace": 0,
+        "gold_cup": 0,
+        "core": 0
+      },
+      "treasure_multiplier": 0,
+      "consumable_bp": 1200,
+      "secret_book_bp": 1,
+      "rescue_weights": {},
+      "rescue_extra_bp": {
+        "candlestick": 0,
+        "statue": 0,
+        "ababa": 0,
+        "pendant": 0,
+        "necklace": 0,
+        "gold_cup": 0,
+        "core": 0,
+        "none": 10000
+      },
+      "exploration_xp": 10,
+      "rescue_xp": 0
+    },
+    {
+      "id": 2,
+      "name": "簡單",
+      "duration_minutes": 60,
+      "entry_fee": 1000,
+      "trap_bp": 200,
+      "min_bounty": 300,
+      "official_fee": 300,
+      "rescue_minutes": 30,
+      "auto_escape_minutes": 40,
+      "material_weights": {
+        "soil": 30,
+        "iron": 35,
+        "silver": 23,
+        "gold": 10,
+        "gem_common": 2
+      },
+      "material_quantity": {
+        "soil": [
+          20,
+          30
+        ],
+        "iron": [
+          10,
+          16
+        ],
+        "silver": [
+          5,
+          9
+        ],
+        "gold": [
+          2,
+          4
+        ],
+        "gem_common": [
+          1,
+          2
+        ]
+      },
+      "treasure_weights_bp": {
+        "candlestick": 0,
+        "statue": 0,
+        "ababa": 0,
+        "pendant": 0,
+        "necklace": 0,
+        "gold_cup": 0,
+        "core": 0
+      },
+      "treasure_multiplier": 0,
+      "consumable_bp": 1800,
+      "secret_book_bp": 4,
+      "rescue_weights": {
+        "rescue_candle": 70,
+        "rescue_rabbit": 25,
+        "rescue_camera": 5
+      },
+      "rescue_extra_bp": {
+        "candlestick": 0,
+        "statue": 0,
+        "ababa": 0,
+        "pendant": 0,
+        "necklace": 0,
+        "gold_cup": 0,
+        "core": 0,
+        "none": 10000
+      },
+      "exploration_xp": 60,
+      "rescue_xp": 30
+    },
+    {
+      "id": 3,
+      "name": "普通",
+      "duration_minutes": 120,
+      "entry_fee": 3000,
+      "trap_bp": 500,
+      "min_bounty": 1000,
+      "official_fee": 1000,
+      "rescue_minutes": 60,
+      "auto_escape_minutes": 120,
+      "material_weights": {
+        "soil": 20,
+        "iron": 30,
+        "silver": 30,
+        "gold": 17,
+        "gem_common": 3
+      },
+      "material_quantity": {
+        "soil": [
+          15,
+          25
+        ],
+        "iron": [
+          8,
+          14
+        ],
+        "silver": [
+          4,
+          8
+        ],
+        "gold": [
+          2,
+          4
+        ],
+        "gem_common": [
+          1,
+          2
+        ]
+      },
+      "treasure_weights_bp": {
+        "candlestick": 4500,
+        "statue": 2000,
+        "ababa": 2500,
+        "pendant": 1000,
+        "necklace": 0,
+        "gold_cup": 0,
+        "core": 0
+      },
+      "treasure_multiplier": 1,
+      "consumable_bp": 2200,
+      "secret_book_bp": 8,
+      "rescue_weights": {
+        "rescue_candle": 50,
+        "rescue_rabbit": 35,
+        "rescue_camera": 15
+      },
+      "rescue_extra_bp": {
+        "candlestick": 450,
+        "statue": 200,
+        "ababa": 250,
+        "pendant": 100,
+        "necklace": 0,
+        "gold_cup": 0,
+        "core": 0,
+        "none": 9000
+      },
+      "exploration_xp": 120,
+      "rescue_xp": 60
+    },
+    {
+      "id": 4,
+      "name": "困難",
+      "duration_minutes": 480,
+      "entry_fee": 10000,
+      "trap_bp": 1000,
+      "min_bounty": 3000,
+      "official_fee": 3000,
+      "rescue_minutes": 120,
+      "auto_escape_minutes": 240,
+      "material_weights": {
+        "soil": 10,
+        "iron": 25,
+        "silver": 30,
+        "gold": 25,
+        "gem_common": 10
+      },
+      "material_quantity": {
+        "soil": [
+          60,
+          100
+        ],
+        "iron": [
+          32,
+          56
+        ],
+        "silver": [
+          16,
+          32
+        ],
+        "gold": [
+          8,
+          16
+        ],
+        "gem_common": [
+          4,
+          8
+        ]
+      },
+      "treasure_weights_bp": {
+        "candlestick": 4000,
+        "statue": 2000,
+        "ababa": 2500,
+        "pendant": 1300,
+        "necklace": 50,
+        "gold_cup": 150,
+        "core": 0
+      },
+      "treasure_multiplier": 4,
+      "consumable_bp": 3000,
+      "secret_book_bp": 32,
+      "rescue_weights": {
+        "rescue_candle": 30,
+        "rescue_rabbit": 40,
+        "rescue_camera": 30
+      },
+      "rescue_extra_bp": {
+        "candlestick": 900,
+        "statue": 400,
+        "ababa": 500,
+        "pendant": 200,
+        "necklace": 20,
+        "gold_cup": 30,
+        "core": 0,
+        "none": 7950
+      },
+      "exploration_xp": 480,
+      "rescue_xp": 120
+    },
+    {
+      "id": 5,
+      "name": "惡夢",
+      "duration_minutes": 720,
+      "entry_fee": 24000,
+      "trap_bp": 2000,
+      "min_bounty": 8000,
+      "official_fee": 8000,
+      "rescue_minutes": 240,
+      "auto_escape_minutes": 480,
+      "material_weights": {
+        "soil": 5,
+        "iron": 15,
+        "silver": 30,
+        "gold": 30,
+        "gem_common": 20
+      },
+      "material_quantity": {
+        "soil": [
+          120,
+          180
+        ],
+        "iron": [
+          60,
+          100
+        ],
+        "silver": [
+          30,
+          50
+        ],
+        "gold": [
+          15,
+          25
+        ],
+        "gem_common": [
+          8,
+          12
+        ]
+      },
+      "treasure_weights_bp": {
+        "candlestick": 3500,
+        "statue": 2000,
+        "ababa": 2500,
+        "pendant": 1500,
+        "necklace": 150,
+        "gold_cup": 300,
+        "core": 50
+      },
+      "treasure_multiplier": 7,
+      "consumable_bp": 3500,
+      "secret_book_bp": 50,
+      "rescue_weights": {
+        "rescue_candle": 15,
+        "rescue_rabbit": 35,
+        "rescue_camera": 50
+      },
+      "rescue_extra_bp": {
+        "candlestick": 1300,
+        "statue": 600,
+        "ababa": 700,
+        "pendant": 400,
+        "necklace": 50,
+        "gold_cup": 100,
+        "core": 10,
+        "none": 6840
+      },
+      "exploration_xp": 720,
+      "rescue_xp": 240
+    }
+  ],
+  "recipes": {
+    "soil_pick": {
+      "materials": {
+        "soil": 5
+      },
+      "fee": 100,
+      "duration_seconds": 3,
+      "blueprint": null,
+      "full_repair_cost": 150
+    },
+    "iron_pick": {
+      "materials": {
+        "soil": 3,
+        "iron": 5
+      },
+      "fee": 100,
+      "duration_seconds": 3,
+      "blueprint": null,
+      "full_repair_cost": 725
+    },
+    "silver_pick": {
+      "materials": {
+        "soil": 3,
+        "iron": 3,
+        "silver": 5
+      },
+      "fee": 100,
+      "duration_seconds": 3,
+      "blueprint": null,
+      "full_repair_cost": 2350
+    },
+    "gold_pick": {
+      "materials": {
+        "soil": 3,
+        "iron": 3,
+        "silver": 3,
+        "gold": 5
+      },
+      "fee": 100,
+      "duration_seconds": 3,
+      "blueprint": null,
+      "full_repair_cost": 6600
+    },
+    "lantern": {
+      "materials": {
+        "silver": 10,
+        "fire_seed": 1
+      },
+      "fee": 100,
+      "duration_seconds": 3,
+      "blueprint": "lantern_blueprint",
+      "full_repair_cost": 4025
+    },
+    "bomb": {
+      "materials": {
+        "fire_seed": 3,
+        "powder": 10
+      },
+      "fee": 100,
+      "duration_seconds": 3,
+      "blueprint": "bomb_blueprint",
+      "full_repair_cost": 1525
+    }
+  },
+  "phone_full_repair_cost": 7500,
+  "tool_rules": {
+    "soil_pick": {
+      "material_draws": 1,
+      "treasure_count_weights": [
+        100,
+        0,
+        0
+      ]
+    },
+    "iron_pick": {
+      "material_draws": 2,
+      "treasure_count_weights": [
+        70,
+        30,
+        0
+      ]
+    },
+    "silver_pick": {
+      "material_draws": 2,
+      "treasure_count_weights": [
+        0,
+        100,
+        0
+      ]
+    },
+    "gold_pick": {
+      "material_draws": 3,
+      "treasure_count_weights": [
+        0,
+        50,
+        50
+      ]
+    }
+  },
+  "consumable_weights": {
+    "greens": 30,
+    "ancient_coin": 20,
+    "champagne": 15,
+    "coffee": 15,
+    "card": 10,
+    "orange": 10
+  },
+  "effects": {
+    "lantern_trap_multiplier": 0.3,
+    "bomb_extra_material_draws": 1,
+    "bomb_extra_treasure_bp": 3000,
+    "coffee_trap_delta_bp": -500,
+    "ancient_coin_delta_bp_choices": [
+      -500,
+      -400,
+      -300,
+      -200,
+      -100,
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "champagne_duration_multiplier": 0.95,
+    "card_outcome_bp": {
+      "extra_treasure": 2500,
+      "material_triple": 2500,
+      "none": 5000
+    },
+    "orange_convert_quantity_1_to_1": true
+  },
+  "events_bp": {
+    "double": 300,
+    "robbery": 200,
+    "all_or_nothing": 20,
+    "merchant": 1000
+  },
+  "event_outcomes": {
+    "fight_win_bp": 5000,
+    "gamble_win_bp": 1000,
+    "gamble_win_multiplier": 10,
+    "escape_loss_categories": 1,
+    "fight_loss_categories": 2
+  },
+  "official_rescue_success_bp": 7500,
+  "level": {
+    "base_level": 1,
+    "xp_next_per_level": 100,
+    "bonus": null
+  },
+  "achievements": [
+    {
+      "id": "greens",
+      "name": "青江菜",
+      "condition": "裝備青菜進入礦坑探索一次",
+      "trigger": "exploration_started_with_greens",
+      "hidden": true
+    },
+    {
+      "id": "first_trap",
+      "name": "23",
+      "condition": "第一次受困",
+      "trigger": "first_trap",
+      "hidden": true
+    },
+    {
+      "id": "million",
+      "name": "Sky",
+      "condition": "單次探索成功帶回NPC價值至少100萬的物品",
+      "trigger": "claim_value_gte_1000000",
+      "hidden": true
+    },
+    {
+      "id": "official_fail",
+      "name": "草台班子",
+      "condition": "官方救援失敗一次",
+      "trigger": "official_rescue_failed",
+      "hidden": true
+    },
+    {
+      "id": "orange",
+      "name": "歐潤橘",
+      "condition": "使用橘子並觸發全部變成土效果",
+      "trigger": "claim_orange_conversion",
+      "hidden": true
+    },
+    {
+      "id": "necklace",
+      "name": "破傷風",
+      "condition": "首次成功挖出300萬藍寶石項鍊",
+      "trigger": "mining_claim_necklace",
+      "hidden": true
+    },
+    {
+      "id": "trap_streak",
+      "name": "你也想點歌嗎？",
+      "condition": "連續兩次探索受困",
+      "trigger": "trap_streak_gte_2",
+      "hidden": true
+    },
+    {
+      "id": "bounty",
+      "name": "我需要幫助，快來！",
+      "condition": "發布一次受困懸賞",
+      "trigger": "bounty_posted",
+      "hidden": true
+    },
+    {
+      "id": "rescue",
+      "name": "站著別動，我來幫你",
+      "condition": "接取一次救援任務",
+      "trigger": "rescue_accepted",
+      "hidden": true
+    },
+    {
+      "id": "core",
+      "name": "怎麼是高麗菜",
+      "condition": "第一次挖出核",
+      "trigger": "mining_claim_core",
+      "hidden": true
+    },
+    {
+      "id": "candlestick",
+      "name": "莊園特產",
+      "condition": "第一次挖出燭台",
+      "trigger": "mining_claim_candlestick",
+      "hidden": true
+    },
+    {
+      "id": "all_or_nothing",
+      "name": "所有或是一無所有",
+      "condition": "觸發一次10倍或0的選擇",
+      "trigger": "event_all_or_nothing",
+      "hidden": true
+    },
+    {
+      "id": "ababa",
+      "name": "撤離困難",
+      "condition": "第一次挖出啊吧啊吧",
+      "trigger": "mining_claim_ababa",
+      "hidden": true
+    },
+    {
+      "id": "phone",
+      "name": "這裡怎麼有多一隻手機？",
+      "condition": "裝備手機完成一次探索",
+      "trigger": "claim_with_phone",
+      "hidden": true
+    },
+    {
+      "id": "chess_anemo",
+      "name": "願風神護佑你",
+      "condition": "首次取得風之棋子",
+      "trigger": "chess_anemo",
+      "hidden": true
+    },
+    {
+      "id": "chess_geo",
+      "name": "帝君遇害，封鎖現場",
+      "condition": "首次取得岩之棋子",
+      "trigger": "chess_geo",
+      "hidden": true
+    },
+    {
+      "id": "chess_electro",
+      "name": "我要把你砌進神像裡",
+      "condition": "首次取得雷之棋子",
+      "trigger": "chess_electro",
+      "hidden": true
+    },
+    {
+      "id": "chess_dendro",
+      "name": "世界遺忘我",
+      "condition": "首次取得草之棋子",
+      "trigger": "chess_dendro",
+      "hidden": true
+    },
+    {
+      "id": "chess_hydro",
+      "name": "希望你喜歡這500年來的戲份",
+      "condition": "首次取得水之棋子",
+      "trigger": "chess_hydro",
+      "hidden": true
+    },
+    {
+      "id": "chess_pyro",
+      "name": "為了納塔",
+      "condition": "首次取得火之棋子",
+      "trigger": "chess_pyro",
+      "hidden": true
+    },
+    {
+      "id": "chess_cryo",
+      "name": "替我燃燒舊世界",
+      "condition": "首次取得冰之棋子",
+      "trigger": "chess_cryo",
+      "hidden": true
+    },
+    {
+      "id": "first_chess",
+      "name": "原神根本不是什麼好詞",
+      "condition": "第一次取得棋子",
+      "trigger": "first_chess",
+      "hidden": true
+    },
+    {
+      "id": "mistletoe",
+      "name": "擊落神明",
+      "condition": "集齊七色棋子並兌換槲寄生",
+      "trigger": "mistletoe",
+      "hidden": true
+    },
+    {
+      "id": "prison",
+      "name": "我躲好別被發現",
+      "condition": "銀行貸款逾期進入監獄",
+      "trigger": "prison_entered",
+      "hidden": true
+    }
+  ],
+  "feature_flags": {
+    "market": true,
+    "direct_trade": true,
+    "gilding": true,
+    "gem_quality": true,
+    "pigeon": false,
+    "bank": true,
+    "prison": true,
+    "chess": true,
+    "special_merchant": true,
+    "guild_purchase": true,
+    "phone": true,
+    "bank_loans": true,
+    "barter": false
+  },
+  "notes": {
+    "probability_unit": "bp = 0.01%；weights 是相對權重",
+    "achievement_names": "依手寫清單既有轉錄暫用；原青菜/橘子成就名稱以新清單替代為初版暫定",
+    "gem": "舊普通寶石保留；新掉落每顆獨立抽品質，所有可出寶石礦區使用相同品質機率。",
+    "hidden_book": "初版允許重複掉落；橘子等正常作用；隱藏只代表不提前公開",
+    "economy": "價格固定，掉落與產量可調；初版數值未經真人遊玩測試",
+    "merchant": "每次遇見商人獨立限量，僅交易已在背包中的物品；不會出售獨家道具；不設逾期。",
+    "guild_purchase": "台灣日期每日更新；同一伺服器共用每日收購品項，每人獨立額度。"
+  },
+  "market": {
+    "max_listings": 20,
+    "fee_bp": 500,
+    "gift_daily_units": 5,
+    "gift_materials_per_unit": 5,
+    "gift_coin_daily": 2500
+  },
+  "gilding": {
+    "fee": 300,
+    "gem_weights": {
+      "gem_common": 50,
+      "gem_good": 30,
+      "gem_rare": 15,
+      "gem_epic": 4,
+      "gem_legend": 1
+    },
+    "rank_weights": {
+      "gem_common": [
+        3000,
+        5000,
+        1500,
+        400,
+        90,
+        10
+      ],
+      "gem_good": [
+        2000,
+        4500,
+        2500,
+        800,
+        180,
+        20
+      ],
+      "gem_rare": [
+        1000,
+        3000,
+        3500,
+        1800,
+        600,
+        100
+      ],
+      "gem_epic": [
+        500,
+        1500,
+        3000,
+        3000,
+        1500,
+        500
+      ],
+      "gem_legend": [
+        0,
+        0,
+        1000,
+        2500,
+        4000,
+        2500
+      ]
+    },
+    "ranks": [
+      "無效果",
+      "普通",
+      "優良",
+      "稀有",
+      "史詩",
+      "傳說"
+    ],
+    "speed_percent": [
+      0,
+      2,
+      5,
+      8,
+      12,
+      15
+    ],
+    "drop_percent": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      30
+    ],
+    "targets": [
+      "soil",
+      "iron",
+      "silver",
+      "gold",
+      "gem_common",
+      "candlestick",
+      "statue",
+      "ababa",
+      "pendant"
+    ]
+  },
+  "chess": {
+    "pieces": [
+      "chess_anemo",
+      "chess_geo",
+      "chess_electro",
+      "chess_dendro",
+      "chess_hydro",
+      "chess_pyro",
+      "chess_cryo"
+    ],
+    "reward": "mistletoe",
+    "drop_bp_by_mine": {
+      "1": 50,
+      "2": 50,
+      "3": 50,
+      "4": 50,
+      "5": 50
+    },
+    "mistletoe_book_bp": 5000
+  },
+  "merchant": {
+    "buy_discount_bp": 8000,
+    "sell_premium_bp": 12000,
+    "buy_slots": 4,
+    "buy_stock": {
+      "soil": 40,
+      "iron": 20,
+      "silver": 12,
+      "gold": 6,
+      "gem_common": 3,
+      "fire_seed": 10,
+      "powder": 30
+    },
+    "sell_stock": {
+      "candlestick": 10,
+      "statue": 3,
+      "ababa": 5,
+      "pendant": 3,
+      "gem_common": 10,
+      "gem_good": 5,
+      "gem_rare": 3,
+      "gem_epic": 2,
+      "gem_legend": 1
+    },
+    "sell_slots": 4
+  },
+  "guild_purchase": {
+    "premium_bp": 13000,
+    "slots": 3,
+    "stock": {
+      "soil": 50,
+      "iron": 25,
+      "silver": 15,
+      "gold": 8,
+      "gem_common": 5,
+      "gem_good": 3,
+      "gem_rare": 2,
+      "gem_epic": 1,
+      "candlestick": 5,
+      "statue": 2,
+      "ababa": 3,
+      "pendant": 2,
+      "rescue_candle": 3,
+      "rescue_rabbit": 2,
+      "rescue_camera": 2,
+      "greens": 5,
+      "coffee": 3,
+      "champagne": 3
+    }
+  },
+  "bank": {
+    "week_seconds": 604800,
+    "demand_bp": 50,
+    "term_bp": 100,
+    "emergency_available_assets_lt": 100
+  },
+  "loans": {
+    "minimum": 1000,
+    "maximum": 100000,
+    "fee_bp": 1000,
+    "term_seconds": 604800,
+    "prison_seconds": 43200,
+    "prison_pay": 20000
+  }
+}

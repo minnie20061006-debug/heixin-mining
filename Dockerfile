@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY main.py db.py game.py game_config.json ./
+COPY migrations ./migrations
+RUN useradd -m appuser
+USER appuser
+CMD ["python", "-u", "main.py"]
